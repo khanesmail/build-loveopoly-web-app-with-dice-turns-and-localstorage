@@ -1,0 +1,67 @@
+/* Base styles */
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: canvas;
+  color: canvastext;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.title {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Grid layout */
+.grid {
+  --grid-cols: 6; /* default, overridden by JS */
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 6), 1fr);
+  gap: 8px;
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 1 / 1; /* keep squares */
+  min-height: 56px; /* fallback for very narrow viewports */
+  border-radius: 10px;
+  background: color-mix(in oklch, canvas 92%, canvastext 8%);
+  border: 1px solid color-mix(in oklch, canvastext 15%, transparent);
+  box-shadow: 0 1px 2px color-mix(in oklch, canvastext 15%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.tile:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px color-mix(in oklch, canvastext 20%, transparent);
+}
+
+.tile:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.tile__label {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
