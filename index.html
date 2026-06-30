@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loveopoly (MVP)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Loveopoly</h1>
+      <p class="subtitle">A tiny, two-player board game MVP</p>
+    </header>
+
+    <main class="main">
+      <section class="board-section">
+        <div id="board" class="board" aria-label="Loveopoly board of 12 tiles">
+          <!-- Tiles rendered by app.js -->
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section id="status" class="status" aria-live="polite">
+          <div class="row"><strong>Current player:</strong> <span id="current-player"></span></div>
+          <div class="row"><strong>Last roll:</strong> <span id="last-roll">—</span></div>
+          <div class="players">
+            <div class="player-summary" id="player-0-summary"></div>
+            <div class="player-summary" id="player-1-summary"></div>
+          </div>
+          <div id="message" class="message" role="status"></div>
+        </section>
+
+        <section class="controls">
+          <button id="btn-roll" type="button">Roll Dice</button>
+          <button id="btn-buy" type="button">Buy Property</button>
+          <button id="btn-pass" type="button">Pass Turn</button>
+          <hr />
+          <button id="btn-reset" type="button" class="danger">Reset Game</button>
+        </section>
+
+        <section class="notes">
+          <p>
+            This MVP stores progress locally. Clearing site data will remove the save.
+            Single tab/device only; opening multiple tabs may lead to conflicting state.
+          </p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
